@@ -12,14 +12,14 @@ class BoardTest {
     void testRedPathEndsWithTail() {
         Board board = new Board(18, 3);
         List<String> path = board.generatePath(0, "R");
-        assertEquals("R3", path.get(path.size() - 1));
+        assertEquals("R3", path.getLast());
     }
 
     @Test
-    void testAssureBluePathStartsAtOppositeIndex() {
+    void testBluePathStartsAtOppositeIndex() {
         Board board = new Board(18, 3);
         List<String> path = board.generatePath(9, "B");
-        assertEquals("10", path.get(0));
-        assertEquals("B3", path.get(path.size() - 1));
+        assertEquals("10", path.getFirst());
+        assertEquals("B3", path.getLast());
     }
 }

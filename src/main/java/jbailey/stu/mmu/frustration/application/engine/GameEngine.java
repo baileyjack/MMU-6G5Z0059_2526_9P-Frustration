@@ -3,27 +3,78 @@ package jbailey.stu.mmu.frustration.application.engine;
 import jbailey.stu.mmu.frustration.core.dice.Dice;
 import jbailey.stu.mmu.frustration.core.model.Board;
 import jbailey.stu.mmu.frustration.core.model.Player;
+import jbailey.stu.mmu.frustration.core.model.Turn;
+import lombok.Getter;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Main controller for the flow of the game from start to game over
  */
+@Slf4j
 public class GameEngine {
     private final List<Player> players;
     private final Dice dice;
+    @Getter
+    private final List<Turn> turns = new ArrayList<>();
 
-    public GameEngine(Board board, Dice dice, List<String> playerNames) { // TODO: players should be initialized with paths from the board
+    public GameEngine(Board board, Dice dice, List<String> playerNames) {
+        log.debug("Creating GameEngine with {} players", playerNames.size());
         this.dice = dice;
-        this.players = null;
+        this.players = new ArrayList<>();
+
+        int startingPlayerLocationSpacing = board.getBoardSize() / playerNames.size();
+        log.debug("Player spacing: {}", startingPlayerLocationSpacing);
+        for (int i = 0; i < playerNames.size(); i++) {
+            String name = playerNames.get(i);
+            int startIndex = i * startingPlayerLocationSpacing;
+            List<String> path = board.generatePath(startIndex, name.substring(0, 1));
+            players.add(new Player(name, path));
+            log.debug("Added player: {}", name);
+        }
     }
 
-    public void playGame() { // TODO: Loop the game until a player wins and the game is over
+    public void playGame() {
+        log.debug("Starting gameplay");
+        boolean gameWon = false;
+
+        while (!gameWon) {
+            for (Player player : players) {
+                log.debug("Current player: {}", player.getName());
+                int roll = dice.roll();
+                String beforePosition = player.getCurrentPosition();
+                log.debug("Roll: {}, Before Position: {}", roll, beforePosition);
+                player.move(roll);
+                String afterPosition = player.getCurrentPosition();
+                log.debug("Player Moved to: {}", afterPosition);
+
+                Turn turn = new Turn(player, roll, beforePosition, afterPosition);
+                turns.add(turn);
+
+                log.info("Before turn: " + beforePosition);
+                log.info("Turn {}: {} rolls {}", player.getTurnsTaken(), player.getName(), roll);
+
+                if (player.hasWon()) {
+                    log.info("{} reached the end and has won the game!", player.getName());
+                    gameWon = true;
+                    break;
+                }
+
+                log.info("After turn: " + afterPosition);
+                log.info("Total turns taken by {}: {}", player.getName(), player.getTurnsTaken());
+            }
+        }
     }
 
     public int getTotalTurns() {
-        // TODO: return sum of all players’ turns
-        return 0;
+        int total = 0;
+        for (Player p : players) {
+            total += p.getTurnsTaken();
+        }
+        return total;
     }
 
 }
