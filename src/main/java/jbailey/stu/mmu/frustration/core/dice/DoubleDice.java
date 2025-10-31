@@ -2,7 +2,7 @@ package jbailey.stu.mmu.frustration.core.dice;
 
 import java.util.Random;
 
-public class DoubleDice implements Dice {
+public class    DoubleDice implements Dice {
     private final Random random = new Random();
 
     @Override

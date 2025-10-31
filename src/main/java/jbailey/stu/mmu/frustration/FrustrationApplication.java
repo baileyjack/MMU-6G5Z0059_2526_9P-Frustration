@@ -1,25 +1,30 @@
 package jbailey.stu.mmu.frustration;
 
+import jbailey.stu.mmu.frustration.application.config.FrustrationConfig;
 import jbailey.stu.mmu.frustration.application.engine.GameEngine;
-import jbailey.stu.mmu.frustration.core.dice.DoubleDice;
+import jbailey.stu.mmu.frustration.core.dice.DiceShaker;
 import jbailey.stu.mmu.frustration.core.model.Board;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 
 import java.util.List;
 
 @SpringBootApplication
+@EnableConfigurationProperties(FrustrationConfig.class)
 public class FrustrationApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(FrustrationApplication.class, args);
+        var context = SpringApplication.run(FrustrationApplication.class, args);
+        var config = context.getBean(FrustrationConfig.class);
 
-        // Manual wiring: pure Java
-        Board board = new Board(18, 3);
-        DoubleDice dice = new DoubleDice();
-        List<String> players = List.of("Red", "Blue");
+        var scenario = config.getScenarios().get("simpleFrustration");
 
-        GameEngine engine = new GameEngine(board, dice, players);
+        Board board = new Board(scenario.getBoard().getSize(), scenario.getBoard().getTail());
+        DiceShaker diceShaker = new DiceShaker(scenario.getDice().getCount(), scenario.getDice().getSides());
+        List<String> players = scenario.getPlayers();
+
+        GameEngine engine = new GameEngine(board, diceShaker, players);
         engine.playGame();
     }
 }

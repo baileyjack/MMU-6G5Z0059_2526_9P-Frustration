@@ -1,6 +1,7 @@
 package jbailey.stu.mmu.frustration.application.engine;
 
 import jbailey.stu.mmu.frustration.core.dice.Dice;
+import jbailey.stu.mmu.frustration.core.dice.DiceShaker;
 import jbailey.stu.mmu.frustration.core.model.Board;
 import jbailey.stu.mmu.frustration.core.model.Player;
 import jbailey.stu.mmu.frustration.core.model.Turn;
@@ -17,13 +18,13 @@ import java.util.List;
 @Slf4j
 public class GameEngine {
     private final List<Player> players;
-    private final Dice dice;
+    private final DiceShaker diceShaker;
     @Getter
     private final List<Turn> turns = new ArrayList<>();
 
-    public GameEngine(Board board, Dice dice, List<String> playerNames) {
+    public GameEngine(Board board, DiceShaker diceShaker, List<String> playerNames) {
         log.debug("Creating GameEngine with {} players", playerNames.size());
-        this.dice = dice;
+        this.diceShaker = diceShaker;
         this.players = new ArrayList<>();
 
         int startingPlayerLocationSpacing = board.getBoardSize() / playerNames.size();
@@ -44,7 +45,7 @@ public class GameEngine {
         while (!gameWon) {
             for (Player player : players) {
                 log.debug("Current player: {}", player.getName());
-                int roll = dice.roll();
+                int roll = diceShaker.rollAll();
                 String beforePosition = player.getCurrentPosition();
                 log.debug("Roll: {}, Before Position: {}", roll, beforePosition);
                 player.move(roll);

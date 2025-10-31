@@ -1,10 +1,12 @@
 package jbailey.stu.mmu.frustration.application.engine;
 
 import jbailey.stu.mmu.frustration.core.dice.Dice;
+import jbailey.stu.mmu.frustration.core.dice.DiceShaker;
 import jbailey.stu.mmu.frustration.core.model.Board;
 import jbailey.stu.mmu.frustration.core.model.Player;
 import jbailey.stu.mmu.frustration.core.model.Turn;
-import jbailey.stu.mmu.frustration.utilities.FixedDice;
+import jbailey.stu.mmu.frustration.utilities.dice.FixedDiceTestHelper;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -13,11 +15,22 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class GameEngineTest {
 
+    DiceShaker shaker;
+
+    @BeforeEach
+    void setUp() {
+        Dice fixedDice1 = new FixedDiceTestHelper(5);
+        Dice fixedDice2 = new FixedDiceTestHelper(4);
+        shaker = new DiceShaker(List.of(fixedDice1, fixedDice2));
+    }
+
     @Test
     void gameRunsToCompletionWithTwoPlayers() {
         Board board = new Board(18, 3);
-        Dice dice = new FixedDice(12);
-        GameEngine engine = new GameEngine(board, dice, List.of("Red", "Blue"));
+        Dice fixedDice1 = new FixedDiceTestHelper(12);
+        Dice fixedDice2 = new FixedDiceTestHelper(12);
+        DiceShaker shaker = new DiceShaker(List.of(fixedDice1, fixedDice2));
+        GameEngine engine = new GameEngine(board, shaker, List.of("Red", "Blue"));
 
         assertDoesNotThrow(engine::playGame);
         assertTrue(engine.getTotalTurns() > 0);
@@ -26,8 +39,7 @@ class GameEngineTest {
     @Test
     void gameRunsToCompletionWithFourPlayers() {
         Board board = new Board(20, 3);
-        Dice dice = new FixedDice(6);
-        GameEngine engine = new GameEngine(board, dice, List.of("Red", "Blue", "Green", "Yellow"));
+        GameEngine engine = new GameEngine(board, shaker, List.of("Red", "Blue", "Green", "Yellow"));
 
         engine.playGame();
 
@@ -44,8 +56,7 @@ class GameEngineTest {
     @Test
     void totalTurnsIsSumOfAllPlayersTurns() {
         Board board = new Board(18, 3);
-        Dice dice = new FixedDice(9);
-        GameEngine engine = new GameEngine(board, dice, List.of("Red", "Blue", "Green"));
+        GameEngine engine = new GameEngine(board, shaker, List.of("Red", "Blue", "Green"));
 
         engine.playGame();
 
@@ -57,8 +68,8 @@ class GameEngineTest {
     @Test
     void turnsAreRecordedForEachRoll() {
         Board board = new Board(12, 2);
-        Dice dice = new FixedDice(3);
-        GameEngine engine = new GameEngine(board, dice, List.of("Red", "Blue"));
+        Dice dice = new FixedDiceTestHelper(3);
+        GameEngine engine = new GameEngine(board, shaker, List.of("Red", "Blue"));
 
         engine.playGame();
 
@@ -73,8 +84,8 @@ class GameEngineTest {
     @Test
     void gameCanHandleSinglePlayer() {
         Board board = new Board(10, 2);
-        Dice dice = new FixedDice(4);
-        GameEngine engine = new GameEngine(board, dice, List.of("SinglePlayer"));
+        Dice dice = new FixedDiceTestHelper(4);
+        GameEngine engine = new GameEngine(board, shaker, List.of("SinglePlayer"));
 
         engine.playGame();
 

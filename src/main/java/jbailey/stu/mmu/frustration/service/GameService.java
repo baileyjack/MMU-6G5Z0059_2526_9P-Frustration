@@ -1,16 +1,18 @@
 package jbailey.stu.mmu.frustration.service;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
+@Slf4j
 @Service
 public class GameService {
 
     public void playGame() {
-        System.out.println("Simple Frustration Started!\n");
+        log.info("Simple Frustration Started!\n");
 
         // Define Simple Frustration player paths
         List<String> redPath = Arrays.asList(
