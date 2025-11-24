@@ -1,0 +1,10 @@
+spring:
+  output:
+    ansi:
+      enabled: ALWAYS
+  application:
+    name: Software Design and Architecture L6 Frustration Game
+
+logging:
+  level:
+    root: DEBUG
