@@ -1,22 +1,10 @@
 spring:
-    application:
-      name: Software Design and Architecture L6 Frustration Game
+  output:
+    ansi:
+      enabled: ALWAYS
+  application:
+    name: Software Design and Architecture L6 Frustration Game
 
 logging:
   level:
-    root: debug
-
-frustration:
-  scenarios:
-    simpleFrustration:
-      board:
-        size: 18
-        tail: 3
-      dice:
-        sides: 6
-        count: 2
-      players:
-        - Red
-        - Blue
-      hitsEnabled: false
-      overshootEnabled: true
+    root: DEBUG
