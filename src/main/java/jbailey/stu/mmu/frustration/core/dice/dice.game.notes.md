@@ -1,5 +1,0 @@
-The benefits of using the Dice and DiceShaker in the way implemented here, is that I have demonstrated the use of the Strategy, Factory and Decorator patterns while remaining compliant with the SOLID principles of software development.
-In this case, I have ensured that new dice and shakers can be added without touching the existing code, which ensures the implementations remain extensible
-I have also applied OCP properly, which enables the Dice and DiceShaker to be open for extension but closed for modificaiton. The implementations currently are not changeable, nor do they need top be to change the workings of a dice, however new dice and diceshakers can be added by implementing their respective interfaces
-I have ensured that each class has seperate and single respobsibility. For example, dice generates numbers, shaers define strategies for rolling those dice, decorator adds logging only and factories centralise the creation of my objects
-I have ensured that the rest of the game only consumes the abstractions of Dice and Diceshaker by implementing these classes in thisway. 

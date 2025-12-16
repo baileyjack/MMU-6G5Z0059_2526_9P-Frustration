@@ -7,4 +7,11 @@ spring:
 
 logging:
   level:
-    root: DEBUG
+    root: INFO
+
+frustration:
+  persistence:
+    path: src/main/resources/saves
+  logging:
+    type: console
+    path: src/main/resources/logs
