@@ -6,10 +6,13 @@ The module code is: **6G5Z0059_2526_9P**
 
 ## Startup and Running the Application
 ### Running the automated 'Defined Scenarios' suite as outlined in the Assignment Specification
+The application's dependencies can be downloaded and managed using Maven. The package tests will also be run and a build compiled for the Simple Frustration game. From the root directory of the project, run 'mvn clean install'
+
 1. The test scenarios can be found within **src/test/resources/saves**, and follows the below Sample Specification Data format. New scenarios can be added by creation JSON data for these games
 2. The scenario runner for defined scenarios can be found within [RunDefinedScenarioTests.java](src/test/java/jbailey/stu/mmu/frustration/integration/RunDefinedScenarioTests.java)
 3. Run the full test class. Outputs for each test mirror the output  of the full game application and confirm each scenario has run without error. A **Scenario Verification table** is included below to confirm my manual validation of the outputs for these scenarios
 
+While the tests do not run in the same order as in the assessment specification, all scenarios defined in the assessment specification are included as defined scenarios and will run with the integration tests.
 These scenarios can also be run manually using the **main application runner** outlined in 
 
 #### Sample Scenario Data
