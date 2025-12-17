@@ -3,7 +3,7 @@ package jbailey.stu.mmu.frustration.service.replay;
 // Package Imports
 import jbailey.stu.mmu.frustration.domain.board.Board;
 import jbailey.stu.mmu.frustration.domain.board.factory.BoardFactory;
-import jbailey.stu.mmu.frustration.domain.board.resolve.ResolveBoardFactory;
+import jbailey.stu.mmu.frustration.domain.board.resolve.BoardFactoryResolver;
 import jbailey.stu.mmu.frustration.domain.board.observer.LoggingBoardObserver;
 import jbailey.stu.mmu.frustration.domain.dice.shaker.DiceShaker;
 import jbailey.stu.mmu.frustration.domain.dice.shaker.ResolveDiceShaker;
@@ -12,8 +12,8 @@ import jbailey.stu.mmu.frustration.domain.player.PlayerCreator;
 import jbailey.stu.mmu.frustration.domain.rules.RuleRegistry;
 import jbailey.stu.mmu.frustration.domain.rules.RuleStrategy;
 import jbailey.stu.mmu.frustration.persistence.GameSaveDAO;
-import jbailey.stu.mmu.frustration.infrastructure.port.LoggerPort;
-import jbailey.stu.mmu.frustration.infrastructure.port.PersistencePort;
+import jbailey.stu.mmu.frustration.infrastructure.port.logging.LoggingPort;
+import jbailey.stu.mmu.frustration.infrastructure.port.persistence.PersistencePort;
 import jbailey.stu.mmu.frustration.service.GameEngine;
 
 // External Imports
@@ -29,27 +29,26 @@ import java.util.List;
  */
 @Component
 @RequiredArgsConstructor
-public class ReplayScenarioRunner implements ReplayRunner{
+public class ReplayableScenarioRunnerImpl implements ReplayableScenarioRunner {
 
     private final PersistencePort persistencePort;
-    private final LoggerPort loggerPort;
-    private final ResolveBoardFactory resolveBoardFactory;
+    private final LoggingPort loggingPort;
+    private final BoardFactoryResolver boardFactoryResolver;
     private final ResolveDiceShaker resolveDiceShaker;   // inject it here
     private final PlayerCreator playerCreator;
 
     public void runScenario(String gameIdentifier) {
         GameSaveDAO save = persistencePort.loadGame(gameIdentifier);
 
-        BoardFactory boardFactory = resolveBoardFactory.resolve(save.getBoardSize());
+        BoardFactory boardFactory = boardFactoryResolver.resolve(save.getBoardSize());
         Board board = boardFactory.createBoard();
-        board.addObserver(new LoggingBoardObserver(loggerPort));
+        board.addObserver(new LoggingBoardObserver(loggingPort));
 
-        // Use the injected bean
         DiceShaker shaker = resolveDiceShaker.resolve(save.getDiceShakerStrategy());
 
         List<Player> players = playerCreator.createPlayers(save.getPlayers(), board);
 
-        GameEngine engine = new GameEngine(board, players, shaker, loggerPort);
+        GameEngine engine = new GameEngine(board, players, shaker, loggingPort);
 
         applyRules(engine, save.getRules());
         engine.playGame(save.getRolls());
@@ -59,7 +58,7 @@ public class ReplayScenarioRunner implements ReplayRunner{
         for (String ruleName : rules) {
             RuleStrategy rule = RuleRegistry.createRule(ruleName);
             engine.addRule(rule);
-            loggerPort.debug("{} Enabled", rule.getClass().getSimpleName());
+            loggingPort.debug("{} Enabled", rule.getClass().getSimpleName());
         }
     }
 }

@@ -1,13 +1,13 @@
 package jbailey.stu.mmu.frustration.infrastructure.console;
 
 // Package Imports
-import jbailey.stu.mmu.frustration.infrastructure.port.LoggerPort;
+import jbailey.stu.mmu.frustration.infrastructure.port.logging.LoggingPort;
 
-public class ConsoleLoggerAdapter implements LoggerPort {
+public class ConsoleLoggingAdapter implements LoggingPort {
 
     private final FrustrationLogger logger;
 
-    public ConsoleLoggerAdapter(Class<?> cl) {
+    public ConsoleLoggingAdapter(Class<?> cl) {
         this.logger = new FrustrationLogger(cl);
     }
 

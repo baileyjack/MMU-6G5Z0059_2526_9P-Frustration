@@ -104,7 +104,7 @@ The domain layer is completely decoupled from the infrastructure in this way, as
     private String loggingPath; // Only used where file logging is enabled
 
     @Bean
-    public LoggerPort loggerPort() {
+    public LoggerPort loggingPort() {
         if ("file".equalsIgnoreCase(loggingType)) {
             return new FileLoggerAdapter(loggingPath, LocalDateTime.now() + "-log");
         } else {
@@ -148,7 +148,7 @@ Because Spring is isolated to configuration:
 This has been achieved by:
 - Keeping ports/interfaces at the **boundary of the domain, not within it**.
 - Avoiding `@Component` or `@Autowired` in domain and adapter classes.
-  - While I did initially implement this, due to familiarity with production code in the workplace, I identified that this was not architecturally-clean and refactored my code to ensure I didn't introduce unnecessary dependencies on the Spring framework
+  - While I initially implemented this due to my familiarity with production code in the workplace, I identified that this was not architecturally-clean and refactored my code to ensure I didn't introduce unnecessary dependencies on the Spring framework
 - Using `AppConfig` as a single domain for Spring dependency wiring.
 - Ensuring services orchestrate through the use of the aforementioned ports, and are not directly dependent on infrastructure.
 
@@ -216,7 +216,7 @@ stateDiagram-v2
 
     InPlayState --> InPlayState: startGame()
     InPlayState --> InPlayState: playTurn() \n Roll and Apply Rules
-    InPlayState --> GameOverState: Winner notified \n game of their win
+    InPlayState --> GameOverState: Winner notifies the game \nthat they have reached\nthe win position
 
     GameOverState --> GameOverState: ("Game Over")
 
@@ -234,7 +234,7 @@ A `LoggingDiceShakerDecorator` was created, which calls the `shake()` method of 
     @Override
         public int shake() {
             int result = wrapped.shake();
-            loggerPort.debug("Dice Roll: A " + result + " was rolled using the strategy " + wrapped.getClass().getSimpleName());
+            loggingPort.debug("Dice Roll: A " + result + " was rolled using the strategy " + wrapped.getClass().getSimpleName());
             return result;
         }
     }
@@ -243,7 +243,7 @@ The decorator is implemented in `RandomScenarioRunner` and `ResolveDiceShaker` i
 ```java
 RandomScenarioRunner.java & ResolveDiceShaker.java:
     DiceShaker shaker = new DiceShakerFactory(dice).createShaker(ShakerType.DOUBLE);
-    shaker = new LoggingDiceShakerDecorator(shaker, loggerPort);
+    shaker = new LoggingDiceShakerDecorator(shaker, loggingPort);
 ```
 
 ## SOLID Principles

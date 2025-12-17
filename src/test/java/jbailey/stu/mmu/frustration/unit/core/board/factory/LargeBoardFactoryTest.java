@@ -2,7 +2,7 @@ package jbailey.stu.mmu.frustration.unit.core.board.factory;
 
 import jbailey.stu.mmu.frustration.domain.board.Board;
 import jbailey.stu.mmu.frustration.domain.board.factory.LargeBoardFactory;
-import jbailey.stu.mmu.frustration.infrastructure.port.LoggerPort;
+import jbailey.stu.mmu.frustration.infrastructure.port.logging.LoggingPort;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
@@ -12,8 +12,8 @@ class LargeBoardFactoryTest {
 
     @Test
     void testCreateBoard() {
-        LoggerPort loggerPort = Mockito.mock(LoggerPort.class);
-        LargeBoardFactory factory = new LargeBoardFactory(loggerPort);
+        LoggingPort loggingPort = Mockito.mock(LoggingPort.class);
+        LargeBoardFactory factory = new LargeBoardFactory(loggingPort);
 
         Board board = factory.createBoard();
 

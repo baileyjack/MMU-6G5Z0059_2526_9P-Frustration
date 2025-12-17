@@ -2,15 +2,18 @@ package jbailey.stu.mmu.frustration.domain.board.factory;
 
 // Package Imports
 import jbailey.stu.mmu.frustration.domain.board.Board;
-import jbailey.stu.mmu.frustration.infrastructure.port.LoggerPort;
+import jbailey.stu.mmu.frustration.infrastructure.port.logging.LoggingPort;
 
 // External Imports
 import lombok.RequiredArgsConstructor;
 
+/**
+ * Implementation of BoardFactory for a Large Board
+ */
 @RequiredArgsConstructor
 public class LargeBoardFactory implements BoardFactory {
 
-    private final LoggerPort loggerPort;
+    private final LoggingPort loggingPort;
 
     /**
      * Creates a large board with an implementation of the BoardFactory createBoard() method
@@ -19,7 +22,7 @@ public class LargeBoardFactory implements BoardFactory {
      */
     @Override
     public Board createBoard() {
-        loggerPort.debug("Creating Large Board");
-        return new Board(36, 6, loggerPort);
+        loggingPort.debug("Creating Large Board");
+        return new Board(36, 6, loggingPort);
     }
 }

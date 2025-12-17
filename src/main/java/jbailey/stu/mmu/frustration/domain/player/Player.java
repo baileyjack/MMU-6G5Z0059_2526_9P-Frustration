@@ -3,7 +3,7 @@ package jbailey.stu.mmu.frustration.domain.player;
 // Package Imports
 import jbailey.stu.mmu.frustration.domain.board.Board;
 import jbailey.stu.mmu.frustration.domain.board.path.PlayerPath;
-import jbailey.stu.mmu.frustration.infrastructure.port.LoggerPort;
+import jbailey.stu.mmu.frustration.infrastructure.port.logging.LoggingPort;
 
 // External Imports
 import lombok.Getter;
@@ -29,7 +29,7 @@ public class Player {
     @Getter @NonNull private final String name;
     @NonNull private final PlayerPath path;
     @NonNull private final Board board;
-    private final LoggerPort loggerPort;
+    private final LoggingPort loggingPort;
     @Getter private int positionIndex = 0;
     @Getter private int turnsTaken = 0;
 
@@ -41,15 +41,15 @@ public class Player {
 
         Turn turn = new Turn(this, roll, before, after);
 
-        loggerPort.notify("Player {} notifying the board of their completed turn", this.name);
+        loggingPort.notify("Player {} notifying the board of their completed turn", this.name);
         board.notifyTurnCompleted(this, turn);
 
         if (hasWon()) {
-            loggerPort.notify("Player {} notifying the board that they have won", this.name);
+            loggingPort.notify("Player {} notifying the board that they have won", this.name);
             board.notifyBoardCompleted(this);
         }
 
-        loggerPort.info(
+        loggingPort.info(
                 "{} moves from position {} to Position {}\n", this.name, before, after
         );
 
@@ -62,10 +62,10 @@ public class Player {
 
         Turn turn = new Turn(this, roll, before, before);
 
-        loggerPort.notify("Player {} notifying the board of their invalid turn", this.name);
+        loggingPort.notify("Player {} notifying the board of their invalid turn", this.name);
         board.notifyTurnCompleted(this, turn);
 
-        loggerPort.info(
+        loggingPort.info(
                 "{} has taken {} turns. Invalid turn: roll = {}, position = {}\n",
                 this.name, turnsTaken, roll, before
         );

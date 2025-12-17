@@ -3,7 +3,7 @@ spring:
     ansi:
       enabled: ALWAYS
   application:
-    name: Software Design and Architecture L6 Frustration Game
+    name: Software Design and Architecture L6 Simple Frustration Game
 
 logging:
   level:

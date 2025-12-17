@@ -2,7 +2,7 @@ package jbailey.stu.mmu.frustration.domain.rules;
 
 // Package Imports
 import jbailey.stu.mmu.frustration.domain.player.Player;
-import jbailey.stu.mmu.frustration.infrastructure.port.LoggerPort;
+import jbailey.stu.mmu.frustration.infrastructure.port.logging.LoggingPort;
 
 // External Imports
 import lombok.RequiredArgsConstructor;
@@ -15,7 +15,7 @@ import java.util.List;
 public class CompositeRuleStrategy implements RuleStrategy {
     private final List<RuleStrategy> rules = new ArrayList<>();
 
-    private final LoggerPort loggerPort;
+    private final LoggingPort loggingPort;
     public CompositeRuleStrategy addRule(RuleStrategy rule) {
         rules.add(rule);
         return this;
@@ -25,7 +25,7 @@ public class CompositeRuleStrategy implements RuleStrategy {
     public boolean isMoveAllowed(Player player, int roll, List<Player> allPlayers) {
         for (RuleStrategy rule : rules) {
             if (!rule.isMoveAllowed(player, roll, allPlayers)) {
-                loggerPort.warn("Rule Violation: {} prevents this illegal turn. The player can not move", rule.getClass().getSimpleName());
+                loggingPort.warn("Rule Violation: {} prevents this illegal turn. The player can not move", rule.getClass().getSimpleName());
                 return false;
             }
         }

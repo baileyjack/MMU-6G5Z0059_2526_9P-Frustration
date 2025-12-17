@@ -1,5 +1,5 @@
 package jbailey.stu.mmu.frustration.service.replay;
 
-public interface ReplayRunner {
+public interface ReplayableScenarioRunner {
     void runScenario(String identifier);
 }

@@ -1,7 +1,7 @@
 package jbailey.stu.mmu.frustration.infrastructure.console;
 
 // Package Imports
-import jbailey.stu.mmu.frustration.infrastructure.port.UserInputPort;
+import jbailey.stu.mmu.frustration.infrastructure.port.input.UserInputPort;
 
 public class ConsoleInputAdapter implements UserInputPort {
     private final FrustrationLogger logger = new FrustrationLogger(ConsoleInputAdapter.class);

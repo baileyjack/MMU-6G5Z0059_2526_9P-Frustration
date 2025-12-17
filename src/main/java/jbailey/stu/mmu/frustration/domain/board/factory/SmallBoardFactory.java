@@ -2,15 +2,18 @@ package jbailey.stu.mmu.frustration.domain.board.factory;
 
 // Package Imports
 import jbailey.stu.mmu.frustration.domain.board.Board;
-import jbailey.stu.mmu.frustration.infrastructure.port.LoggerPort;
+import jbailey.stu.mmu.frustration.infrastructure.port.logging.LoggingPort;
 
 // External Imports
 import lombok.RequiredArgsConstructor;
 
+/**
+ * Implementation of BoardFactory for a Small Board
+ */
 @RequiredArgsConstructor
 public class SmallBoardFactory implements BoardFactory {
 
-    private final LoggerPort loggerPort;
+    private final LoggingPort loggingPort;
     /**
      * Creates a small board with an implementation of the BoardFactory createBoard() method
      * Although not strictly necessary here, @Override is used to ensure (at compile time) that the method signature is correct
@@ -18,7 +21,7 @@ public class SmallBoardFactory implements BoardFactory {
      */
     @Override
     public Board createBoard() {
-        loggerPort.debug("Creating Small Board");
-        return new Board(18, 3, loggerPort);
+        loggingPort.debug("Creating Small Board");
+        return new Board(18, 3, loggingPort);
     }
 }

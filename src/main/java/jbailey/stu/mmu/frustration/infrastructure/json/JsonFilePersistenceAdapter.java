@@ -1,7 +1,7 @@
 package jbailey.stu.mmu.frustration.infrastructure.json;
 
 // Package Imports
-import jbailey.stu.mmu.frustration.infrastructure.port.PersistencePort;
+import jbailey.stu.mmu.frustration.infrastructure.port.persistence.PersistencePort;
 import jbailey.stu.mmu.frustration.persistence.GameSaveDAO;
 
 // External Imports

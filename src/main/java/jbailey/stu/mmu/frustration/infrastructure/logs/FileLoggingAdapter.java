@@ -1,7 +1,7 @@
 package jbailey.stu.mmu.frustration.infrastructure.logs;
 
 // Package Imports
-import jbailey.stu.mmu.frustration.infrastructure.port.LoggerPort;
+import jbailey.stu.mmu.frustration.infrastructure.port.logging.LoggingPort;
 
 // Java Imports
 import java.io.File;
@@ -11,13 +11,13 @@ import java.io.PrintWriter;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-public class FileLoggerAdapter implements LoggerPort {
+public class FileLoggingAdapter implements LoggingPort {
 
     private final PrintWriter writer;
     private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     private final String name;
 
-    public FileLoggerAdapter(String filePath, String name) {
+    public FileLoggingAdapter(String filePath, String name) {
         try {
             String cwd = System.getProperty("user.dir");
             String fullPath = cwd + filePath + name;

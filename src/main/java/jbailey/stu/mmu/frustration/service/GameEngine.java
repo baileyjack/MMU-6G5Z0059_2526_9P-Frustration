@@ -10,7 +10,7 @@ import jbailey.stu.mmu.frustration.domain.rules.RuleStrategy;
 import jbailey.stu.mmu.frustration.domain.state.GameOverState;
 import jbailey.stu.mmu.frustration.domain.state.GameState;
 import jbailey.stu.mmu.frustration.domain.state.ReadyState;
-import jbailey.stu.mmu.frustration.infrastructure.port.LoggerPort;
+import jbailey.stu.mmu.frustration.infrastructure.port.logging.LoggingPort;
 
 // External Imports
 import lombok.Getter;
@@ -35,7 +35,7 @@ import java.util.List;
  * SRP: Focused on orchestrating gameplay only.
  */
 public class GameEngine {
-    private final LoggerPort loggerPort;
+    private final LoggingPort loggingPort;
     private GameState currentState;
     @NonNull private final DiceShaker diceShaker;
 
@@ -48,14 +48,14 @@ public class GameEngine {
     @Getter
     private CompositeRuleStrategy ruleStrategy;
 
-    public GameEngine(Board board, List<Player> players, DiceShaker diceShaker, LoggerPort loggerPort) {
+    public GameEngine(Board board, List<Player> players, DiceShaker diceShaker, LoggingPort loggingPort) {
         this.board = board;
         this.players = players;
         this.diceShaker = diceShaker;
-        this.loggerPort = loggerPort;
+        this.loggingPort = loggingPort;
 
-        this.ruleStrategy = new CompositeRuleStrategy(loggerPort);
-        this.currentState = new ReadyState(loggerPort);
+        this.ruleStrategy = new CompositeRuleStrategy(loggingPort);
+        this.currentState = new ReadyState(loggingPort);
     }
 
     public GameEngine addRule(RuleStrategy rule) {
@@ -64,7 +64,6 @@ public class GameEngine {
     }
 
     public void playGame() {
-        // Uses the ReadyState startGame method to state that the
         startGame();
 
         boolean gameOver = false;
@@ -79,7 +78,7 @@ public class GameEngine {
             }
         }
 
-        loggerPort.info("Game Over\n");
+        loggingPort.info("Game Over\n");
     }
 
     public void playGame(List<Integer> rolls) {
@@ -88,14 +87,14 @@ public class GameEngine {
         int playerIndex = 0; // Red starts
         for (int roll : rolls) {
             Player currentPlayer = players.get(playerIndex);
-            loggerPort.info("Replaying turn: {} rolled {}", currentPlayer.getName(), roll);
+            loggingPort.info("Replaying turn: {} rolled {}", currentPlayer.getName(), roll);
 
             currentState.playTurn(this, currentPlayer, roll);
 
             playerIndex = (playerIndex + 1) % players.size();
         }
 
-        loggerPort.info("Game Over\n");
+        loggingPort.info("Game Over\n");
     }
 
     /**

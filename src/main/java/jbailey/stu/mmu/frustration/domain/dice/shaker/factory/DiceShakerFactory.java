@@ -15,10 +15,10 @@ public class DiceShakerFactory {
     }
 
     /**
-     * Creates a die shaker based on the given parameter and the defined enum of valid Dice Shakers
+     * Creates a dice shaker based on the given parameter and the defined enum of valid Dice Shakers
      * @param type based on the ShakerType enum and is great for input validation
      * @return a DiceShaker of the requested size for the game being played
-     * @throws IllegalArgumentException if the given DiceShaker type is not a valid valud from the ShakerType enum
+     * @throws IllegalArgumentException if the given DiceShaker type is not a valid value from the ShakerType enum
      */
     public DiceShaker createShaker(ShakerType type) throws IllegalArgumentException {
         switch (type) {

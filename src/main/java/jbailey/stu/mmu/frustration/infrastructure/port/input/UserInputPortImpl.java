@@ -1,17 +1,17 @@
-package jbailey.stu.mmu.frustration.infrastructure.port;
+package jbailey.stu.mmu.frustration.infrastructure.port.input;
 
 // External Imports
 import lombok.Setter;
 
-public class GlobalInputPort {
+public class UserInputPortImpl {
     @Setter
     private static UserInputPort input;
 
-    private GlobalInputPort() {}
+    private UserInputPortImpl() {}
 
     public static UserInputPort getInput() {
         if (input == null) {
-            throw new IllegalStateException("UserInputPort not initialized");
+            throw new IllegalStateException("UserInputPort is not initialized");
         }
         return input;
     }

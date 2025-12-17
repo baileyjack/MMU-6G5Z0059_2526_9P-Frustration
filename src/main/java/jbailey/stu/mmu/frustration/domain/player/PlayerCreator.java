@@ -4,7 +4,7 @@ package jbailey.stu.mmu.frustration.domain.player;
 import jbailey.stu.mmu.frustration.domain.board.Board;
 import jbailey.stu.mmu.frustration.domain.board.path.PlayerPath;
 import jbailey.stu.mmu.frustration.domain.board.path.PlayerPathBuilder;
-import jbailey.stu.mmu.frustration.infrastructure.port.LoggerPort;
+import jbailey.stu.mmu.frustration.infrastructure.port.logging.LoggingPort;
 
 // External Imports
 import lombok.RequiredArgsConstructor;
@@ -21,21 +21,21 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PlayerCreator {
 
-    private final LoggerPort loggerPort;
+    private final LoggingPort loggingPort;
     public List<Player> createPlayers(List<String> playerNames, Board board) {
         List<Player> players = new ArrayList<>();
 
         for (int i = 0; i < playerNames.size(); i++) {
             String id = playerNames.get(i);
 
-            PlayerPath path = new PlayerPathBuilder(loggerPort)
+            PlayerPath path = new PlayerPathBuilder(loggingPort)
                     .withBoardSize(board.getBoardSize())
                     .withTailLength(board.getTailLength())
                     .startingAt(i * (board.getBoardSize() / playerNames.size()))
                     .forPlayer(id)
                     .build();
 
-            players.add(new Player(id, path, board, loggerPort));
+            players.add(new Player(id, path, board, loggingPort));
         }
 
         return players;

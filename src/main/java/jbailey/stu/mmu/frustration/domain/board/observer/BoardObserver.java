@@ -5,8 +5,8 @@ import jbailey.stu.mmu.frustration.domain.player.Player;
 import jbailey.stu.mmu.frustration.domain.player.Turn;
 
 /**
- * AN interface to decouple board traversal from any implementations (which could cause side effects)
- * This means any implementation, which could involve logging, saving, replaying and require different logic will be indistinct to the Game Engine itself
+ * AN interface to decouple board traversal from any implementations (which could cause side effects).
+ * Any implementation of this observer, which could involve logging, saving, replaying will be indistinct to the Game Engine
  */
 public interface BoardObserver {
     void onTurnCompleted(Player player, Turn turn);

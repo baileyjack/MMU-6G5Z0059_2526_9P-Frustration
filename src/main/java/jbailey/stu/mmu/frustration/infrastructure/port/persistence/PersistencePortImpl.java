@@ -1,13 +1,13 @@
-package jbailey.stu.mmu.frustration.infrastructure.port;
+package jbailey.stu.mmu.frustration.infrastructure.port.persistence;
 
 // External Imports
 import lombok.Setter;
 
-public class GlobalPersistencePort {
+public class PersistencePortImpl {
     @Setter
     private static PersistencePort persistence;
 
-    private GlobalPersistencePort() {}
+    private PersistencePortImpl() {}
 
     public static PersistencePort getPersistence() {
         if (persistence == null) {

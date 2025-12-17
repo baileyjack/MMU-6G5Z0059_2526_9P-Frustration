@@ -1,7 +1,7 @@
 package jbailey.stu.mmu.frustration.domain.board.path;
 
 // Package Imports
-import jbailey.stu.mmu.frustration.infrastructure.port.LoggerPort;
+import jbailey.stu.mmu.frustration.infrastructure.port.logging.LoggingPort;
 
 // External Imports
 import lombok.RequiredArgsConstructor;
@@ -23,7 +23,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PlayerPathBuilder {
 
-    private final LoggerPort loggerPort;
+    private final LoggingPort loggingPort;
 
     private int boardSize;
     private int tailLength;
@@ -31,31 +31,31 @@ public class PlayerPathBuilder {
     private String playerId;
 
     public PlayerPathBuilder withBoardSize(int boardSize) {
-        loggerPort.debug("Path Builder: Board size {}", boardSize);
+        loggingPort.debug("Path Builder: Board size {}", boardSize);
         this.boardSize = boardSize;
         return this;
     }
 
     public PlayerPathBuilder withTailLength(int tailLength) {
-        loggerPort.debug("Path Builder: Tail length {}", tailLength);
+        loggingPort.debug("Path Builder: Tail length {}", tailLength);
         this.tailLength = tailLength;
         return this;
     }
 
     public PlayerPathBuilder startingAt(int startIndex) {
-        loggerPort.debug("Path Builder: Player starting index: {}", startIndex);
+        loggingPort.debug("Path Builder: Player starting index: {}", startIndex);
         this.startIndex = startIndex;
         return this;
     }
 
     public PlayerPathBuilder forPlayer(String playerId) {
-        loggerPort.debug("Path Builder: Currently building for {}", playerId);
+        loggingPort.debug("Path Builder: Currently building for {}", playerId);
         this.playerId = playerId;
         return this;
     }
 
     public PlayerPath build() {
-        loggerPort.info("Building Path for {} with board size: {}, tail length: {}, player starting index: {}", playerId, boardSize, tailLength, startIndex, tailLength, startIndex);
+        loggingPort.info("Building Path for {} with board size: {}, tail length: {}, player starting index: {}", playerId, boardSize, tailLength, startIndex, tailLength, startIndex);
         List<String> positions = new ArrayList<>();
 
         for (int i = 0; i < boardSize; i++) {
@@ -67,7 +67,7 @@ public class PlayerPathBuilder {
             positions.add(playerId + i);
         }
 
-        loggerPort.debug("Path positions for player: {} are {}", playerId, positions.toString());
+        loggingPort.debug("Path positions for player: {} are {}", playerId, positions.toString());
 
         return new PlayerPath(positions);
     }

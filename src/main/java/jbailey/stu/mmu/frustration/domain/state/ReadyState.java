@@ -2,8 +2,8 @@ package jbailey.stu.mmu.frustration.domain.state;
 
 // Package Imports
 import jbailey.stu.mmu.frustration.domain.player.Player;
+import jbailey.stu.mmu.frustration.infrastructure.port.logging.LoggingPort;
 import jbailey.stu.mmu.frustration.service.GameEngine;
-import jbailey.stu.mmu.frustration.infrastructure.port.LoggerPort;
 
 // External Imports
 import lombok.RequiredArgsConstructor;
@@ -14,16 +14,16 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class ReadyState implements GameState {
 
-    private final LoggerPort loggerPort;
+    private final LoggingPort loggingPort;
 
     @Override
     public void startGame(GameEngine context) {
-        loggerPort.state("Transitioning to InPlay state...");
-        context.setState(new InPlayState(loggerPort));
+        loggingPort.state("Transitioning to InPlay state...");
+        context.setState(new InPlayState(loggingPort));
     }
 
     @Override
     public void playTurn(GameEngine context, Player player, int roll) {
-        loggerPort.warn("Game not started yet. Please call startGame().");
+        loggingPort.warn("Game not started yet. Please call startGame().");
     }
 }

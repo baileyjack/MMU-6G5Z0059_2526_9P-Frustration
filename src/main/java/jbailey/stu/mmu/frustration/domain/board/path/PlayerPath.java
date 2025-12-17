@@ -4,17 +4,7 @@ package jbailey.stu.mmu.frustration.domain.board.path;
 import java.util.List;
 
 /**
- * PlayerPath represents the sequence of positions a player must traverse.
- * Stores positions (board + tail)
- * Provides access to positions by index
- *
- * Design patterns:
- * Builder design pattern with external implementation: PlayerPathBuilder constructs paths
- *
- * SOLID:
- * S: Only manages positions for players
- * O: New path construction rules via builder, leaving this class open for extension but closed for modification
- * i.e. A path is a path is a path
+ * Represents the sequence of positions a player must traverse along the board.
  */
 public class PlayerPath {
     private final List<String> positions;
@@ -27,6 +17,11 @@ public class PlayerPath {
         return positions.size();
     }
 
+    /**
+     * Gets a position as a String given the index of that position in the List. (As tail positions contain player names, this must be a String)
+     * @param index the List index to get the player position from
+     * @return the String value of the player's position
+     */
     public String getPosition(int index) {
         return positions.get(Math.min(index, positions.size() - 1));
     }

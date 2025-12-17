@@ -1,12 +1,12 @@
 package jbailey.stu.mmu.frustration.service;
 
 // Package Imports
-import jbailey.stu.mmu.frustration.infrastructure.port.LoggerPort;
-import jbailey.stu.mmu.frustration.infrastructure.port.UserInputPort;
-import jbailey.stu.mmu.frustration.infrastructure.port.PersistencePort;
+import jbailey.stu.mmu.frustration.infrastructure.port.logging.LoggingPort;
+import jbailey.stu.mmu.frustration.infrastructure.port.input.UserInputPort;
+import jbailey.stu.mmu.frustration.infrastructure.port.persistence.PersistencePort;
 import jbailey.stu.mmu.frustration.infrastructure.json.JsonFileHandler;
-import jbailey.stu.mmu.frustration.service.random.RandomScenarioRunner;
-import jbailey.stu.mmu.frustration.service.replay.ReplayScenarioRunner;
+import jbailey.stu.mmu.frustration.service.random.RandomScenarioRunnerImpl;
+import jbailey.stu.mmu.frustration.service.replay.ReplayableScenarioRunnerImpl;
 
 // External Imports
 import lombok.RequiredArgsConstructor;
@@ -18,13 +18,13 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class ScenarioService {
+public class ScenarioSelectionService {
 
     private final PersistencePort persistence;
-    private final LoggerPort logger;
+    private final LoggingPort logger;
     private final UserInputPort input;
-    private final RandomScenarioRunner randomScenarioRunner;
-    private final ReplayScenarioRunner replayScenarioRunner;
+    private final RandomScenarioRunnerImpl randomScenarioRunner;
+    private final ReplayableScenarioRunnerImpl replayableScenarioRunner;
 
     public void run() throws IOException {
         String choice = input.input("Run a Random Game (1) or a Defined Scenario (2)? ");
@@ -46,7 +46,7 @@ public class ScenarioService {
             } else {
                 String chosenFile = scenarios.get(scenarioChoice - 1);
                 input.info("Chosen file: {}", chosenFile);
-                replayScenarioRunner.runScenario(chosenFile);
+                replayableScenarioRunner.runScenario(chosenFile);
             }
         } else {
             randomScenarioRunner.runScenario();

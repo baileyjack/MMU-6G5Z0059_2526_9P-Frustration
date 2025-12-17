@@ -1,4 +1,4 @@
-package jbailey.stu.mmu.frustration.infrastructure.port;
+package jbailey.stu.mmu.frustration.infrastructure.port.persistence;
 
 import jbailey.stu.mmu.frustration.persistence.GameSaveDAO;
 
