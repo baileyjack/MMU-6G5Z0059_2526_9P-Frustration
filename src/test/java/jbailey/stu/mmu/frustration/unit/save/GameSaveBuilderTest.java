@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class GameSaveBuilderTest {
 
     @Test
-    void constructor_setsBoardSizeDiceShakerAndRules() {
+    void testConstructorSetsBoardSizeDiceShakerAndRules() {
 
         String boardSize = "SmallBoard";
         String diceShakerStrategy = "DoubleDiceShaker";
