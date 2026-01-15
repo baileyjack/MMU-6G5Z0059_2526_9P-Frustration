@@ -1,0 +1,9 @@
+{
+  "boardSize": "LargeBoard",
+  "diceShakerStrategy": "DoubleDiceShaker",
+  "rules": ["HitRule", "OvershootRule"],
+  "players": ["Red", "Blue", "Green", "Yellow"],
+  "rolls": [
+    11, 11, 8, 10, 10, 7, 2, 4, 6, 8, 4, 9, 9, 10, 7, 11, 10, 8, 5, 7
+  ]
+}

@@ -3,8 +3,15 @@ spring:
     ansi:
       enabled: ALWAYS
   application:
-    name: Software Design and Architecture L6 Frustration Game
+    name: Software Design and Architecture L6 Simple Frustration Game
 
 logging:
   level:
-    root: DEBUG
+    root: INFO
+
+frustration:
+  persistence:
+    path: src/main/resources/saves
+  logging:
+    type: console
+    path: src/main/resources/logs

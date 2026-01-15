@@ -1,0 +1,9 @@
+{
+  "boardSize": "SmallBoard",
+  "diceShakerStrategy": "DoubleDiceShaker",
+  "rules": ["HitRule"],
+  "players": ["Red", "Blue"],
+  "rolls": [
+    8, 2, 3, 12, 9, 6
+  ]
+}
